@@ -294,3 +294,4 @@ page('privacy.html','Privacy | Tejas Ramdas','Privacy notice for Tejas Ramdas\' 
 
 writeFileSync(join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pageNames.map(file=>`  <url><loc>${base}/${file==='index.html'?'':file}</loc><lastmod>${updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${pageNames.length} static pages.`);
+await import('./simplify-site.mjs');
