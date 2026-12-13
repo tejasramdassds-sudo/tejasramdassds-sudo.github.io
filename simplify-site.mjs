@@ -25,23 +25,105 @@ const researchList=items=>`<ul class="paper-list">${items.map(([title,authors,ur
 const description='Tejas Ramdas, Cornell University. Research on technological innovation, technology strategy, AI collectives, and statistical methods.';
 const nav=[['index.html','About'],['research.html','Research'],['teaching.html','Teaching Assistant Experience'],['cv.html','CV']];
 const homeStyles=`<style>
-  body { margin: 0; color: #222; background: #fff; }
-  main {
-    width: min(32rem, 100% - 2.5rem);
+  :root {
+    color-scheme: dark;
+    --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    --error: #ff7575;
+    --muted: #a8a8b2;
+    --line: #353539;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
     min-height: 100vh;
     min-height: 100svh;
-    margin: auto;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1.25rem;
-    text-align: center;
+    padding: 40px 24px;
+    background: #101012;
+    color: #f4f4f5;
+    font: 16px/1.5 system-ui, sans-serif;
   }
-  img { width: 100%; height: auto; max-height: 68svh; object-fit: contain; }
-  h1 { margin: 0; font: 400 2.25rem/1.2 Georgia, 'Times New Roman', serif; }
-  @media (max-width: 400px), (max-height: 450px) {
-    main { gap: 1rem; }
-    h1 { font-size: 1.875rem; }
+  main {
+    --inset: 30px;
+    width: min(100%, 860px);
+    margin: auto;
+    border: 1px solid var(--line);
+    border-top: 3px solid #ff5656;
+    border-radius: 7px;
+    background: #1a1a1d;
+    box-shadow: 0 16px 48px #0004;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 0;
+    padding: 26px var(--inset) 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  h1 svg { color: var(--error); flex: none; }
+  .message {
+    margin: 14px var(--inset) 26px;
+    color: var(--error);
+    font: 15px/1.6 var(--mono);
+  }
+  .location {
+    padding: 12px var(--inset);
+    color: #d4d4d8;
+    font: 13px/1.6 var(--mono);
+    border-block: 1px solid var(--line);
+    background: #212124;
+  }
+  .location span, .stack span { color: var(--muted); }
+  .source {
+    display: block;
+    padding: 15px 0;
+    background: #141416;
+    border-bottom: 1px solid var(--line);
+    font: 14px/1.8 var(--mono);
+  }
+  .source > span {
+    display: grid;
+    grid-template-columns: 5ch minmax(0, 1fr);
+    padding: 0 var(--inset);
+    white-space: pre-wrap;
+  }
+  .source > span::before { content: attr(data-line); color: #909099; }
+  .source .fault { background: #ff53531a; box-shadow: inset 3px 0 #ff5656; }
+  .source .fault::before { color: var(--error); }
+  .kw { color: #cba5ff; }
+  .fn { color: #8bc8ff; }
+  .type { color: #77debd; }
+  .fault .fn { text-decoration: underline wavy #ff6565; text-underline-offset: 4px; }
+  summary {
+    cursor: pointer;
+    padding: 18px var(--inset);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  summary::marker { color: var(--muted); font-size: 12px; }
+  summary:hover { background: #ffffff05; }
+  summary:focus-visible { outline: 2px solid #8bc8ff; outline-offset: -3px; }
+  .stack { list-style: none; margin: 0; padding: 0 var(--inset) 21px; }
+  .stack li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 5px 0;
+    font: 13px/1.55 var(--mono);
+  }
+  @media (max-width: 620px) {
+    body { padding: 14px 10px; }
+    main { --inset: 16px; }
+    h1 { font-size: 20px; gap: 9px; padding-top: 20px; }
+    .message { font-size: 14px; margin-block: 12px 20px; }
+    .location, .source { font-size: 12px; }
+    .source > span { grid-template-columns: 3.5ch minmax(0, 1fr); }
+    .stack li { display: block; }
+    .stack span { display: block; font-size: 12px; }
   }
 </style>`;
 function write(file,title,body){
@@ -50,12 +132,37 @@ function write(file,title,body){
  const pageTitle=home?title:`${title} | Tejas Ramdas`;
  const styles=home?homeStyles:'<link rel="stylesheet" href="minimal.css?v=20261129">';
  const content=home?body:`<a class="skip-link" href="#main">Skip to content</a><header><div class="shell masthead"><a class="brand" href="index.html">Tejas Ramdas</a><nav aria-label="Main navigation">${nav.map(([f,label])=>`<a href="${f}"${f===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav></div></header><main id="main" class="shell">${body}</main><footer class="shell"><span>Tejas Ramdas</span><div><a href="${cornell}">Cornell website</a><a href="mailto:tr336@cornell.edu">Email</a><a href="privacy.html">Privacy</a></div></footer>`;
- const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(pageTitle)}</title><meta name="description" content="${e(home?title:description)}"><meta name="robots" content="noindex, follow"><meta name="google-site-verification" content="HO2lcfGB0txjI-IF2DABt29dFvfqq5JjdVegt3W-X1k"><link rel="canonical" href="${base}${home?'':file}"><meta property="og:image" content="${base}assets/tejas-ramdas-portrait-wide.jpg">${styles}<script src="script.js?v=20261129" defer></script></head><body>${content}</body></html>`;
+ const preview=home?'':`<meta property="og:image" content="${base}assets/tejas-ramdas-portrait-wide.jpg">`;
+ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(pageTitle)}</title><meta name="description" content="${e(home?title:description)}"><meta name="robots" content="noindex, follow"><meta name="google-site-verification" content="HO2lcfGB0txjI-IF2DABt29dFvfqq5JjdVegt3W-X1k"><link rel="canonical" href="${base}${home?'':file}">${preview}${styles}<script src="script.js?v=20261129" defer></script></head><body>${content}</body></html>`;
  writeFileSync(join(root,file),html);
 }
-write('index.html','Tejas Ramdas',`<main id="main">
-  <img src="assets/tejas-ramdas-portrait-wide.jpg" alt="Tejas Ramdas" width="1200" height="800">
-  <h1>Tejas Ramdas</h1>
+// Static diagnostic only. No exception is thrown and no runtime files are exposed.
+write('index.html','Unhandled Runtime Error',`<main id="main">
+  <h1>
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+    </svg>
+    Unhandled Runtime Error
+  </h1>
+  <p class="message"><strong>TypeError:</strong> Cannot read properties of null (reading 'getBoundingClientRect')</p>
+  <div class="location">src/renderer/layout.ts:86:13 <span>@ measureRoot</span></div>
+  <code class="source">
+    <span data-line="84"><span><span class="kw">function</span> <span class="fn">measureRoot</span>(root: <span class="type">Root</span>) {</span></span>
+    <span data-line="85"><span>  <span class="kw">const</span> el = root.container;</span></span>
+    <span data-line="86" class="fault"><span>  <span class="kw">return</span> el.<span class="fn">getBoundingClientRect</span>();</span></span>
+    <span data-line="87"><span>}</span></span>
+  </code>
+  <details open>
+    <summary>Call Stack</summary>
+    <ol class="stack">
+      <li>measureRoot <span>src/renderer/layout.ts:86:13</span></li>
+      <li>computeLayout <span>src/renderer/layout.ts:142:18</span></li>
+      <li>commitLayoutEffects <span>src/renderer/commit.ts:309:7</span></li>
+      <li>commitRoot <span>src/renderer/commit.ts:421:5</span></li>
+      <li>performSyncWorkOnRoot <span>src/runtime/scheduler.ts:218:11</span></li>
+      <li>flushSyncCallbacks <span>src/runtime/queue.ts:57:9</span></li>
+    </ol>
+  </details>
 </main>`);
 write('research.html','Research',`<h1>Research</h1><section><h2>Management</h2>${researchList(management)}</section><section><h2>Statistics</h2>${researchList(statistics)}</section>`);
 write('teaching.html','Teaching Assistant Experience',`<h1>Teaching Assistant Experience</h1><div class="reading"><p>I have served as a teaching assistant for undergraduate, graduate, and MBA courses in strategy, innovation, economics, and quantitative methods.</p><p>My TA experience includes technology and innovation strategy, competitive analysis, entrepreneurship, machine learning, optimization, and time series analysis.</p><h2>Statistical Software Sections</h2><p>Separately, I have led statistical software sections for Statistical Theory and Applications (MATH 1710), Probability and Statistics for Social Science (ECON 3010), and Statistical Methods for the Social Sciences II (ILRST 2110).</p><p><a href="teaching-evaluations.html">Section evaluations</a> &nbsp; <a href="assets/Teaching_Evaluations_Tejas_Ramdas.pdf" data-track="download_document" data-track-target="teaching_evaluations">Complete evaluation reports (PDF)</a></p></div>`);
